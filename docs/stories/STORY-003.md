@@ -17,16 +17,16 @@ So that my test cases are structured by feature area or test type.
 
 | Test Case | Script | Objective | Status |
 |-----------|--------|-----------|--------|
-| TC-S3-001 | `cicd/tests/testcases/s3-test-suite/TC-S3-001.yml` | list_test_suites returns known suites | Active |
-| TC-S3-002 | `cicd/tests/testcases/s3-test-suite/TC-S3-002.yml` | list_test_cases_in_suite populated & empty | Active |
-| TC-S3-003 | `cicd/tests/testcases/s3-test-suite/TC-S3-003.yml` | update_test_suite modifies, verifies, restores | Active |
-| TC-S3-004 | `cicd/tests/testcases/s3-test-suite/TC-S3-004.yml.disabled` | create_test_suite top-level & nested | Disabled (debris) |
+| TC-S3-001 | `cicd/tests/testcases/s3-test-suite/TC-S3-001.yml` | list_test_suites returns the top-level suites | Active |
+| TC-S3-002 | `cicd/tests/testcases/s3-test-suite/TC-S3-002.yml` | list_test_cases_in_suite returns the suite's cases | Active |
+| TC-S3-003 | `cicd/tests/testcases/s3-test-suite/TC-S3-003.yml` | update_test_suite edits details, refuses a name TestLink cannot store | Active |
+| TC-S3-004 | `cicd/tests/testcases/s3-test-suite/TC-S3-004.yml` | create_test_suite nests a child; parent_suite_id scopes the listing | Active |
 
 ## Technical Notes
 
-- Affected files: `src/index.ts` (lines 192-253, 520-598)
-- Tools: `list_test_suites`, `list_test_cases_in_suite`, `create_test_suite`, `update_test_suite`
-- Seed data: suites 163 (CRUD Tests), 164 (Plan Tests)
+- Affected files: `src/index.ts`
+- Tools: `list_test_suites`, `list_test_cases_in_suite`, `create_test_suite`, `update_test_suite`, `delete_test_suite`
+- Fixtures: created at runtime by the connected flow, with no fixed ids (see `cicd/tests/README.md`)
 
 ## Traceability
 

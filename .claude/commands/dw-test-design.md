@@ -12,8 +12,8 @@ the changes. It detects what test infrastructure the project uses and generates
 tests in the native format. If no test infrastructure exists, it writes a manual
 test checklist and recommends adopting a test framework.
 
-Fits in after `/implement` (mattpocock/skills) and before `/ship-create-pr`
-(the agent-workflows ship tail). No plugin ships this command; it lives here.
+Fits in after `/implement` (mattpocock/skills) and before `open-pr`
+(agent-workflows). No plugin ships this command; it lives here.
 
 ---
 
@@ -101,14 +101,14 @@ Fits in after `/implement` (mattpocock/skills) and before `/ship-create-pr`
         │     - Files created/modified
         │     - Test run result (if applicable)
         │   - If tests were written, show the test run output
-        │   - Suggest: proceed to /ship-create-pr
+        │   - Suggest: proceed to open-pr
         │
         └─► Step 5b: On Test Failure
             - If generated tests fail, investigate:
               - Is the implementation incomplete?
               - Is the test expectation wrong?
             - Fix tests or flag implementation gap to the user
-            - Do not proceed to /ship-create-pr with failing tests
+            - Do not proceed to open-pr with failing tests
 
 ---
 
@@ -128,7 +128,7 @@ Fits in after `/implement` (mattpocock/skills) and before `/ship-create-pr`
     Running: npm test -- --suite integration --no-llm
     Result: 2 tests passed (0 failed)
 
-    Next: /ship-create-pr 47
+    Next: open-pr 47
 
 ---
 
@@ -148,7 +148,7 @@ Fits in after `/implement` (mattpocock/skills) and before `/ship-create-pr`
     Running: pytest tests/test_issue_12_login_fix.py -v
     Result: 3 tests passed
 
-    Next: /ship-create-pr 12
+    Next: open-pr 12
 
 ---
 
@@ -173,7 +173,7 @@ Fits in after `/implement` (mattpocock/skills) and before `/ship-create-pr`
 
     Create follow-up issue for CI setup? [y/n]
 
-    Next: /ship-create-pr 5
+    Next: open-pr 5
 
 ---
 

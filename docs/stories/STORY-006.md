@@ -15,13 +15,13 @@ So that test pass/fail status is tracked in TestLink per build.
 
 | Test Case | Script | Objective | Status |
 |-----------|--------|-----------|--------|
-| TC-S6-001 | `cicd/tests/testcases/s6-execution/TC-S6-001.yml.disabled` | create_test_execution records pass, verifies | Disabled (debris) |
+| TC-S6-001 | `cicd/tests/testcases/s6-execution/TC-S6-001.yml` | create_test_execution records a pass; read_test_execution reads it back | Active |
 
 ## Technical Notes
 
-- Affected files: `src/index.ts` (lines 358-394, 738-778)
+- Affected files: `src/index.ts`
 - Tools: `read_test_execution`, `create_test_execution`
-- Seed data: plan 172, tm-3 (ID 170)
+- Fixtures: created at runtime by the connected flow, with no fixed ids (see `cicd/tests/README.md`)
 
 ## Traceability
 

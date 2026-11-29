@@ -5,42 +5,27 @@ paths:
 
 # CI Workflow Patterns
 
-## Per-Feature Workflow Pattern
+## Suite-Based Workflow Pattern
 
-Split CI into composable, independently triggerable workflows:
-
-```
-.github/workflows/
-├── build.yml                # Standalone build step
-├── test-run.yml             # Reusable test runner (called by feature workflows)
-├── test-<feature>.yml       # One per feature (~25 lines, thin delegator)
-└── ci.yml                   # Full pipeline: build -> all features in parallel
-```
-
-**Adding a new feature test:**
-1. Tag test cases: `tags: [my-feature]`
-2. Copy `test-feature-example.yml` -> `test-my-feature.yml`
-3. Change the `tag` input value to `my-feature`
-4. Add the new workflow as a job in `ci.yml`
-
-### Suite-Based Alternative
-
-For projects organized by test suite rather than feature:
+CI is organized by test suite, with one reusable job:
 
 ```
 .github/workflows/
-├── build.yml
-├── test-run.yml             # Same reusable runner
-├── test-build.yml           # Uses --suite build
-├── test-integration.yml     # Uses --suite integration
-└── ci.yml                   # Orchestrates all suites
+├── test-suite.yml           # Reusable test runner: one suite (or all) on the self-hosted runner
+├── ci.yml                   # Runs s1-build-deploy through test-suite.yml
+├── test-pipeline.yml        # s1-build-deploy, then the later suites through test-suite.yml
+├── docker-publish.yml       # s1-build-deploy, then builds and pushes the Docker image
+└── release.yml              # Creates the GitHub release
 ```
 
-Both patterns use `test-run.yml` as the single reusable job.
+**Adding a new suite:**
+1. Add it to `SUITES` in `cicd/tests/src/config.ts`
+2. Add it to the `suite` dropdown in `test-suite.yml`
+3. Add a job for it in `test-pipeline.yml` that calls `test-suite.yml`
 
 ## Key Design Decisions
 
-**Dual triggers:** Each workflow supports both `workflow_dispatch` (manual, with dropdowns) and `workflow_call` (callable from pipeline). This lets you run features independently or as part of the full CI.
+**Dual triggers:** `test-suite.yml` supports both `workflow_dispatch` (manual, with dropdowns) and `workflow_call` (called by the other workflows). This lets you run one suite on its own or as part of a pipeline.
 
 **Judge mode dropdown:** Each workflow offers `simple` (default — fast, deterministic, no model) or `dual` (simple + the opt-in agent judge). The workflow sets `JUDGE_MODE` from this input; the runner is simple-only unless it reads `dual`.
 
@@ -57,7 +42,3 @@ variables/secrets (`Settings > Variables/Secrets > Actions`):
 | `CLAUDE_CODE_OAUTH_TOKEN` | Subscription token for the default Claude agent in CI (secret). No `ANTHROPIC_API_KEY` needed. | `(secret)` |
 
 **Keyless by default:** the bundled Claude agent authenticates via `~/.claude` locally or `CLAUDE_CODE_OAUTH_TOKEN` in CI — the runner sets no API key and the model lives in the agent. To judge with a different model, point `JUDGE_AGENT` at that vendor's ACP agent command.
-
-## Legacy Workflows
-
-`test-pipeline.yml` and `test-suite.yml` are the original suite-based workflows. They still work but the per-feature pattern (`ci.yml` + `test-run.yml`) is recommended for projects with many test cases.

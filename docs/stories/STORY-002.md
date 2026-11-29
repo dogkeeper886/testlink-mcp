@@ -11,21 +11,23 @@ So that I can manage test cases in TestLink without leaving my IDE.
 - [x] `read_test_case` by numeric ID and external ID (PREFIX-123)
 - [x] `create_test_case` with project, suite, name, author, summary, steps
 - [x] `update_test_case` fields: name, summary, preconditions, steps, importance
-- [x] `delete_test_case` marks as obsolete (status 7)
+- [x] `delete_test_case` deletes the case
 
 ## Test Cases
 
 | Test Case | Script | Objective | Status |
 |-----------|--------|-----------|--------|
-| TC-S2-001 | `cicd/tests/testcases/s2-test-case/TC-S2-001.yml` | read by numeric & external ID | Active |
-| TC-S2-002 | `cicd/tests/testcases/s2-test-case/TC-S2-002.yml` | update, verify, restore | Active |
-| TC-S2-003 | `cicd/tests/testcases/s2-test-case/TC-S2-003.yml.disabled` | create, read back | Disabled (debris) |
+| TC-S2-001 | `cicd/tests/testcases/s2-test-case/TC-S2-001.yml` | provision the project and suite fixtures | Active |
+| TC-S2-002 | `cicd/tests/testcases/s2-test-case/TC-S2-002.yml` | create_test_case | Active |
+| TC-S2-003 | `cicd/tests/testcases/s2-test-case/TC-S2-003.yml` | read the case back, preconditions included | Active |
+| TC-S2-004 | `cicd/tests/testcases/s2-test-case/TC-S2-004.yml` | update_test_case by external id | Active |
+| TC-S2-005 | `cicd/tests/testcases/s2-test-case/TC-S2-005.yml` | update_test_case by internal id | Active |
 
 ## Technical Notes
 
-- Affected files: `src/index.ts` (lines 115-185, 429-510)
+- Affected files: `src/index.ts`
 - Tools: `read_test_case`, `create_test_case`, `update_test_case`, `delete_test_case`
-- Seed data: tm-1 (ID 166), tm-2 (ID 168) in CRUD Tests suite (163)
+- Fixtures: created at runtime by the connected flow, with no fixed ids (see `cicd/tests/README.md`)
 
 ## Traceability
 

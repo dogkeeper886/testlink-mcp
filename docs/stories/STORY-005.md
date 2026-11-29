@@ -16,13 +16,13 @@ So that test results are tied to specific software versions.
 
 | Test Case | Script | Objective |
 |-----------|--------|-----------|
-| TC-S5-001 | `cicd/tests/testcases/s5-build-mgmt/TC-S5-001.yml` | create_build, close_build, delete_test_plan full lifecycle |
+| TC-S5-001 | `cicd/tests/testcases/s5-build-mgmt/TC-S5-001.yml` | create_build + list_builds; close_build runs in the TC-S7-003 teardown |
 
 ## Technical Notes
 
-- Affected files: `src/index.ts` (lines 322-356, 688-737)
+- Affected files: `src/index.ts`
 - Tools: `list_builds`, `create_build`, `close_build`
-- Seed data: plan 172 (CI Test Plan)
+- Fixtures: created at runtime by the connected flow, with no fixed ids (see `cicd/tests/README.md`)
 
 ## Traceability
 

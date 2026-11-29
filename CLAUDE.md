@@ -69,7 +69,7 @@ any of it.** The work is split across three installed sources:
 | Source | Covers | Doctrine |
 |--------|--------|----------|
 | `mattpocock/skills` | **idea → commit**: `/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/code-review-2axis`. Ends at *"commit your work to the current branch"*. | — |
-| `agent-workflows` | **commit → merge** (the ship tail): `reviewing-finish` → `/ship-create-pr` → `/ship-merge`. Plus the `doc-*` pair and the report contract. | its `rules/ship-tail.md`, `rules/agent-report.md`, `rules/doc-workflow.md` |
+| `agent-workflows` | **commit → merge**: `open-pr` → `land-pr`. Plus the `gen-readme` / `review-readme` pair and the report contract. | — |
 | `agent-workflows-runner` | the **QA lifecycle** — plan → author → bind → audit, as `qa-*` | its `rules/qa-workflow.md` |
 
 Read the flow and the producer→review pairing from those rules — don't restate them here,
@@ -78,7 +78,7 @@ copy and goes stale silently; that is exactly what this repo just cleaned up.
 
 **There is no `dw-*` pipeline any more.** `agent-workflows` deleted those seven commands
 rather than compete with `mattpocock/skills`, and renamed the two that survived —
-`dw-create-pr` → `/ship-create-pr`, `dw-merge` → `/ship-merge`. **The QA commands are
+`dw-create-pr` → `open-pr`, `dw-merge` → `land-pr`. **The QA commands are
 `qa-*`, not `qw-*`**; the runner renamed those. Older `docs/stories/` entries still say
 `dw-tasks`, `qw-bind`, `qw-drift` — those records describe what was true when written.
 
@@ -107,11 +107,10 @@ Running both on a trivial diff is ritual, not rigor.
 
 Match the reviewer to **who reads** the file you changed:
 
-- **Human-read docs** (README, `docs/` prose): run `reviewing-phrasing` (the words)
+- **Human-read docs** (README, `docs/` prose): run `rewrite-phrasing` (the words)
   + `reviewing-typography` (the look) — the human-read doc review.
-- **Agent-read tooling** (commands, skills, CLAUDE.md, rules): run
-  `reviewing-artifacts` (does it do its job — one job, complete, goal-not-spec,
-  fits the project, right for its reader).
+- **Agent-read tooling** (skills): run `skill-structure` (one description, then a
+  header and a list of steps).
 
 These ship from the `agent-workflows` plugin. Like the pipeline gates, they stop for a
 human and never auto-run — invoke them by hand.

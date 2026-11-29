@@ -1,0 +1,290 @@
+- path: .claude/commands/dw-test-design.md
+  - purpose: The /dw-test-design command, which writes tests for an implemented issue in the repo's own test format; kept here because no installed plugin ships it
+  - stale when: an installed plugin ships a test-design command, since CLAUDE.md keeps only commands no plugin ships
+  - drifts when these change:
+    - CLAUDE.md
+    - cicd/tests/README.md
+    - .claude/rules/test-yaml-format.md
+- path: .claude/rules/project-profile.md
+  - purpose: This project's values (paths, ID schemes, labels, branch, git and report wording) that the workflow commands and skills resolve instead of hardcoding
+  - stale when: no installed command or skill resolves a project profile any more
+  - drifts when these change:
+    - docs/agents/triage-labels.md
+    - docs/tests/README.md
+    - cicd/tests/src/testdoc.ts
+    - .claude/commands/dw-test-design.md
+- path: .claude/rules/test-yaml-format.md
+  - purpose: The schema for test-case YAML under cicd/tests/testcases, which Claude Code loads when it edits those files or the runner's types and loader
+  - stale when: the YAML test runner under cicd/tests is removed
+  - drifts when these change:
+    - cicd/tests/src/types.ts
+    - cicd/tests/src/loader.ts
+    - cicd/tests/src/config.ts
+    - cicd/tests/src/executor.ts
+    - cicd/tests/src/cli.ts
+- path: .claude/rules/testlink-authoring.md
+  - purpose: Binds testlink-sync, testlink-review and testlink-format into one write-then-review flow; Claude Code loads it when it edits those skills
+  - stale when: the testlink-* skills leave the repo
+  - drifts when these change:
+    - .claude/skills/testlink-sync/SKILL.md
+    - .claude/skills/testlink-review/SKILL.md
+    - .claude/skills/testlink-format/SKILL.md
+    - .claude/skills/testlink-mcp-code/SKILL.md
+- path: .claude/rules/workflow-patterns.md
+  - purpose: How the repo's GitHub Actions workflows are laid out and which judge variables they set; Claude Code loads it when it edits .github/workflows
+  - stale when: the repo stops running its test runner from GitHub Actions
+  - drifts when these change:
+    - .github/workflows/ci.yml
+    - .github/workflows/test-suite.yml
+    - .github/workflows/test-pipeline.yml
+    - .github/workflows/docker-publish.yml
+    - cicd/tests/src/config.ts
+- path: .claude/skills/agent-runner-flow/SKILL.md
+  - purpose: The rules that keep the integration tests one connected end-to-end flow, with this repo's fixtures, hand-off files and teardown stage
+  - stale when: the connected flow under cicd/tests/testcases is replaced by another test approach
+  - drifts when these change:
+    - cicd/tests/README.md
+    - cicd/tests/testcases
+- path: .claude/skills/testlink-format/SKILL.md
+  - purpose: The HTML markup reference for TestLink's rich-text fields, which testlink-sync and testlink-review format through
+  - stale when: the testlink-* skills leave the repo
+  - drifts when these change:
+    - src/index.ts
+- path: .claude/skills/testlink-mcp-code/SKILL.md
+  - purpose: How to add or change a tool in the MCP server, grounded in the layout, client escape hatch and id routing of src/index.ts
+  - stale when: the MCP server code leaves this repo
+  - drifts when these change:
+    - src/index.ts
+    - .claude/skills/agent-runner-flow/SKILL.md
+- path: .claude/skills/testlink-review/SKILL.md
+  - purpose: Reads TestLink content back after a write and checks it met the user's goal; the review paired with testlink-sync
+  - stale when: the testlink-* skills leave the repo
+  - drifts when these change:
+    - src/index.ts
+    - .claude/skills/testlink-sync/SKILL.md
+    - .claude/skills/testlink-format/SKILL.md
+- path: .claude/skills/testlink-sync/SKILL.md
+  - purpose: Turns a source document into TestLink requirements, suites, cases, plans and builds through the server's tools
+  - stale when: the testlink-* skills leave the repo
+  - drifts when these change:
+    - src/index.ts
+    - .claude/skills/testlink-format/SKILL.md
+    - .claude/skills/testlink-review/SKILL.md
+- path: CLAUDE.md
+  - purpose: The instructions Claude Code loads in every session here: coding guidelines, which installed plugins own the dev and QA workflow, what the repo still owns, and where the engineering skills read repo values
+  - stale when: never
+  - drifts when these change:
+    - .claude/commands/dw-test-design.md
+    - .claude/rules/project-profile.md
+    - .claude/rules/testlink-authoring.md
+    - .claude/skills
+    - docs/agents/domain.md
+    - docs/agents/issue-tracker.md
+    - docs/agents/triage-labels.md
+- path: DOCKERHUB.md
+  - purpose: The overview for the dogkeeper886/testlink-mcp page on Docker Hub, written from the source and the registry and published there by hand
+  - stale when: the image stops being published to Docker Hub
+  - drifts when these change:
+    - src/index.ts
+    - Dockerfile
+    - .github/workflows/docker-publish.yml
+    - package.json
+- path: README.md
+  - purpose: The project's front page on GitHub: what the server solves, how to run it, its tools, its configuration and the reusable skills
+  - stale when: never
+  - drifts when these change:
+    - src/index.ts
+    - package.json
+    - Dockerfile
+    - .env.example
+    - .claude/commands
+    - .claude/skills
+    - docs/diagrams/architecture.png
+    - docs/diagrams/request-flow.png
+    - docs/diagrams/testlink-map.png
+- path: cicd/tests/README.md
+  - purpose: How the integration test runner works: the connected s1 to s8 flow, fixture threading, test data, how to run it and how results are judged
+  - stale when: the test runner under cicd/tests is removed
+  - drifts when these change:
+    - cicd/tests/src/cli.ts
+    - cicd/tests/src/config.ts
+    - cicd/tests/src/mcp-client.ts
+    - cicd/tests/src/judge/agent-judge.ts
+    - cicd/tests/package.json
+    - cicd/tests/testcases
+    - docs/diagrams/agent-judge.png
+    - docs/diagrams/fixture-threading.png
+    - docs/diagrams/test-flow.png
+- path: docs/agents/domain.md
+  - purpose: Tells the mattpocock/skills engineering skills where this repo keeps its domain docs (CONTEXT.md and docs/adr/) and how to use them
+  - stale when: the repo stops using the mattpocock/skills engineering skills
+  - drifts when these change:
+    - CLAUDE.md
+- path: docs/agents/issue-tracker.md
+  - purpose: Tells the engineering skills that this repo's issues live on GitHub, and which gh command runs each tracker operation
+  - stale when: the repo stops using the mattpocock/skills engineering skills, or moves its issues off GitHub
+  - drifts when these change:
+    - CLAUDE.md
+- path: docs/agents/triage-labels.md
+  - purpose: Maps the engineering skills' five triage roles to this repo's GitHub label names
+  - stale when: the repo stops using the mattpocock/skills engineering skills
+  - drifts when these change:
+    - CLAUDE.md
+    - .claude/rules/project-profile.md
+- path: docs/releases/v1.0.0.md
+  - purpose: The release notes for v1.0.0, a record of what that release shipped
+  - stale when: never
+  - drifts when these change: none
+- path: docs/releases/v1.2.0.md
+  - purpose: The release notes for v1.2.0, a record of what that release shipped
+  - stale when: never
+  - drifts when these change: none
+- path: docs/releases/v1.5.0.md
+  - purpose: The release notes for v1.5.0, a record of what that release shipped
+  - stale when: never
+  - drifts when these change: none
+- path: docs/releases/v1.6.0.md
+  - purpose: The release notes for v1.6.0, a record of what that release shipped
+  - stale when: never
+  - drifts when these change: none
+- path: docs/stories/STORY-001.md
+  - purpose: The user story and acceptance criteria for building, starting and containerising the server, which docs/tests/STORY-001 traces back to
+  - stale when: the build and deploy path it describes is removed
+  - drifts when these change:
+    - cicd/tests/testcases/s1-build-deploy/TC-S1-001.yml
+    - cicd/tests/testcases/s1-build-deploy/TC-S1-002.yml
+    - cicd/tests/testcases/s1-build-deploy/TC-S1-003.yml
+    - docs/tests/STORY-001/TS-01-build-deploy.md
+    - Dockerfile
+    - package.json
+    - src/index.ts
+    - tsconfig.json
+- path: docs/stories/STORY-002.md
+  - purpose: The user story and acceptance criteria for managing test cases through the server, which docs/tests/STORY-002 traces back to
+  - stale when: the test-case tools it describes are removed from the server
+  - drifts when these change:
+    - cicd/tests/testcases/s2-test-case
+    - docs/tests/STORY-002/TS-01-test-case.md
+    - src/index.ts
+- path: docs/stories/STORY-003.md
+  - purpose: The user story and acceptance criteria for managing test suites through the server, which docs/tests/STORY-003 traces back to
+  - stale when: the test-suite tools it describes are removed from the server
+  - drifts when these change:
+    - cicd/tests/testcases/s3-test-suite
+    - docs/tests/STORY-003/TS-01-test-suite.md
+    - src/index.ts
+- path: docs/stories/STORY-004.md
+  - purpose: The user story and acceptance criteria for managing test plans through the server, which docs/tests/STORY-004 traces back to
+  - stale when: the test-plan tools it describes are removed from the server
+  - drifts when these change:
+    - cicd/tests/testcases/s4-test-plan
+    - docs/tests/STORY-004/TS-01-test-plan.md
+    - src/index.ts
+- path: docs/stories/STORY-005.md
+  - purpose: The user story and acceptance criteria for managing builds through the server, which docs/tests/STORY-005 traces back to
+  - stale when: the build tools it describes are removed from the server
+  - drifts when these change:
+    - cicd/tests/testcases/s5-build-mgmt/TC-S5-001.yml
+    - docs/tests/STORY-005/TS-01-build-mgmt.md
+    - src/index.ts
+- path: docs/stories/STORY-006.md
+  - purpose: The user story and acceptance criteria for recording test executions through the server, which docs/tests/STORY-006 traces back to
+  - stale when: the execution tools it describes are removed from the server
+  - drifts when these change:
+    - cicd/tests/testcases/s6-execution/TC-S6-001.yml
+    - docs/tests/STORY-006/TS-01-execution.md
+    - src/index.ts
+- path: docs/stories/STORY-007.md
+  - purpose: The user story and acceptance criteria for viewing requirements and tracing them to cases, which docs/tests/STORY-007 traces back to
+  - stale when: the requirement tools it describes are removed from the server
+  - drifts when these change:
+    - cicd/tests/testcases/s7-requirements
+    - docs/tests/STORY-007/TS-01-requirements.md
+    - src/index.ts
+- path: docs/stories/STORY-008.md
+  - purpose: Planned aligning .claude/ with agent-workflows-runner, and now records how that work was settled
+  - stale when: never; once its Status records the outcome it stays as a record of what was true when written, as CLAUDE.md states
+  - drifts when these change: none
+- path: docs/stories/STORY-009.md
+  - purpose: Planned moving the test runner's reasoning judge onto a keyless, model-swappable Claude agent, and now records how that work was settled
+  - stale when: never; once its Status records the outcome it stays as a record of what was true when written, as CLAUDE.md states
+  - drifts when these change: none
+- path: docs/stories/STORY-010.md
+  - purpose: Planned binding each existing integration test to a docs/tests intent doc, and records how that work was settled once its Status says so
+  - stale when: never; once its Status records the outcome it stays as a record of what was true when written, as CLAUDE.md states
+  - drifts when these change: none
+- path: docs/stories/STORY-011.md
+  - purpose: Planned a review of every TestLink-related command and skill, and now records how that work was settled
+  - stale when: never; once its Status records the outcome it stays as a record of what was true when written, as CLAUDE.md states
+  - drifts when these change: none
+- path: docs/stories/STORY-012.md
+  - purpose: Planned pruning the local-only .claude tooling that is not TestLink-specific, and now records how that work was settled
+  - stale when: never; once its Status records the outcome it stays as a record of what was true when written, as CLAUDE.md states
+  - drifts when these change: none
+- path: docs/stories/STORY-013.md
+  - purpose: Planned moving the server onto a supported MCP SDK and protocol revision, and now records how that work was settled
+  - stale when: never; once its Status records the outcome it stays as a record of what was true when written, as CLAUDE.md states
+  - drifts when these change: none
+- path: docs/tests/README.md
+  - purpose: The format contract for docs/tests scenario docs (front-matter, TC sections and Steps tables) that the audit-bind and port-yaml scripts parse
+  - stale when: the docs/tests binding layer and its scripts are removed
+  - drifts when these change:
+    - cicd/tests/src/testdoc.ts
+    - cicd/tests/src/audit-bind.ts
+    - cicd/tests/src/port-yaml.ts
+    - cicd/tests/package.json
+    - .claude/skills/agent-runner-flow/SKILL.md
+- path: docs/tests/STORY-001/TS-01-build-deploy.md
+  - purpose: The intent of the s1 build-and-deploy cases, each bound by its Script line to the YAML that runs it and checked by audit-bind
+  - stale when: the YAML cases it binds are removed
+  - drifts when these change:
+    - cicd/tests/testcases/s1-build-deploy/TC-S1-001.yml
+    - cicd/tests/testcases/s1-build-deploy/TC-S1-002.yml
+    - cicd/tests/testcases/s1-build-deploy/TC-S1-003.yml
+    - docs/stories/STORY-001.md
+- path: docs/tests/STORY-002/TS-01-test-case.md
+  - purpose: The intent of the s2 test-case cases, each bound by its Script line to the YAML that runs it and checked by audit-bind
+  - stale when: the YAML cases it binds are removed
+  - drifts when these change:
+    - cicd/tests/testcases/s2-test-case/TC-S2-001.yml
+    - cicd/tests/testcases/s2-test-case/TC-S2-002.yml
+    - cicd/tests/testcases/s2-test-case/TC-S2-003.yml
+    - cicd/tests/testcases/s2-test-case/TC-S2-004.yml
+    - cicd/tests/testcases/s2-test-case/TC-S2-005.yml
+    - docs/stories/STORY-002.md
+- path: docs/tests/STORY-003/TS-01-test-suite.md
+  - purpose: The intent of the s3 test-suite cases, each bound by its Script line to the YAML that runs it and checked by audit-bind
+  - stale when: the YAML cases it binds are removed
+  - drifts when these change:
+    - cicd/tests/testcases/s3-test-suite/TC-S3-001.yml
+    - cicd/tests/testcases/s3-test-suite/TC-S3-002.yml
+    - cicd/tests/testcases/s3-test-suite/TC-S3-003.yml
+    - cicd/tests/testcases/s3-test-suite/TC-S3-004.yml
+    - docs/stories/STORY-003.md
+- path: docs/tests/STORY-004/TS-01-test-plan.md
+  - purpose: The intent of the s4 test-plan cases, each bound by its Script line to the YAML that runs it and checked by audit-bind
+  - stale when: the YAML cases it binds are removed
+  - drifts when these change:
+    - cicd/tests/testcases/s4-test-plan/TC-S4-001.yml
+    - cicd/tests/testcases/s4-test-plan/TC-S4-002.yml
+    - docs/stories/STORY-004.md
+- path: docs/tests/STORY-005/TS-01-build-mgmt.md
+  - purpose: The intent of the s5 build case, bound by its Script line to the YAML that runs it and checked by audit-bind
+  - stale when: the YAML case it binds is removed
+  - drifts when these change:
+    - cicd/tests/testcases/s5-build-mgmt/TC-S5-001.yml
+    - docs/stories/STORY-005.md
+- path: docs/tests/STORY-006/TS-01-execution.md
+  - purpose: The intent of the s6 execution case, bound by its Script line to the YAML that runs it and checked by audit-bind
+  - stale when: the YAML case it binds is removed
+  - drifts when these change:
+    - cicd/tests/testcases/s6-execution/TC-S6-001.yml
+    - docs/stories/STORY-006.md
+- path: docs/tests/STORY-007/TS-01-requirements.md
+  - purpose: The intent of the s7 requirement and teardown cases, each bound by its Script line to the YAML that runs it and checked by audit-bind
+  - stale when: the YAML cases it binds are removed
+  - drifts when these change:
+    - cicd/tests/testcases/s7-requirements/TC-S7-001.yml
+    - cicd/tests/testcases/s7-requirements/TC-S7-002.yml
+    - cicd/tests/testcases/s7-requirements/TC-S7-003.yml
+    - docs/stories/STORY-007.md
