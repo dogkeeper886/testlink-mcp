@@ -16,13 +16,13 @@ So that I can trace test cases back to requirements for coverage analysis.
 | Test Case | Script | Objective |
 |-----------|--------|-----------|
 | TC-S7-001 | `cicd/tests/testcases/s7-requirements/TC-S7-001.yml` | list_requirements valid response |
-| TC-S7-002 | `cicd/tests/testcases/s7-requirements/TC-S7-002.yml` | get_requirement error for non-existent ID |
+| TC-S7-002 | `cicd/tests/testcases/s7-requirements/TC-S7-002.yml` | create a spec and requirement, read it back, link it to the case |
+| TC-S7-003 | `cicd/tests/testcases/s7-requirements/TC-S7-003.yml` | teardown: remove everything the flow created |
 
 ## Technical Notes
 
-- Affected files: `src/index.ts` (lines 397-411, 779-810)
-- Tools: `list_requirements`, `get_requirement`
-- Read-only by design — TestLink XML-RPC API doesn't support CUD for requirements
+- Affected files: `src/index.ts`
+- Tools: `list_requirements`, `get_requirement`, `list_requirement_specifications`, `create_requirement_specification`, `create_requirement`, `assign_requirements`, `delete_requirement_specification`
 
 ## Traceability
 
@@ -32,4 +32,4 @@ So that I can trace test cases back to requirements for coverage analysis.
 ## Status
 
 - Created: 2026-04-09
-- Status: COMPLETE (read-only by design)
+- Status: COMPLETE

@@ -168,7 +168,7 @@ start it again. Point your `.env` at `http://localhost:8091`.
 testlink-mcp/
 ├── src/index.ts          # the MCP server (tools, handlers, XML-RPC client)
 ├── cicd/tests/           # end-to-end test runner + the dual-judge framework
-├── .claude/              # dev-workflow + qa-workflow commands and skills
+├── .claude/              # the dw-test-design command, project skills and rules
 ├── docs/                 # diagrams, stories, release notes
 ├── Dockerfile            # multi-stage node:20-alpine build
 └── .env.example          # environment template
@@ -176,7 +176,7 @@ testlink-mcp/
 
 ## Contributing
 
-Issues and PRs welcome. The repo follows a gated dev-workflow (`.claude/commands/`);
+Issues and PRs welcome. The repo follows a gated dev-workflow (see `CLAUDE.md`);
 the integration suite under `cicd/tests` must stay green.
 
 ## License

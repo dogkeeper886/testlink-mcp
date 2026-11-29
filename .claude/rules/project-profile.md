@@ -10,17 +10,12 @@ paths:
 commands and skills resolve instead of hardcoding. Customize a workflow by editing this
 file, not the units.
 
-The **doctrine** around it — how a unit cites this file, why a procedure never belongs
-here, where a project's own units live — is the `agent-workflows` plugin's
-`rules/profile-doctrine.md`. It is the same in every project and is not restated here.
-
 ---
 
 ## Paths
 
 - stories dir: `docs/stories/`
 - tests dir: `docs/tests/`
-- story format contract: `docs/stories/README.md`
 - test format contract: `docs/tests/README.md`
 
 ## ID schemes
@@ -37,12 +32,11 @@ project's choice.
 
 - plan: `plan` (`#5319e7`)
 - test plan: `test-plan` (`#006b75`)
-- priority: `priority:high` · `priority:medium` · `priority:low`
-- type: `feature` · `enhancement` · `bug` · `docs`
+- priority: `priority:high` · `priority:med` · `priority:low`
+- type: `feat` · `enhancement` · `bug` · `docs`
 - status: `status:in-progress` · `status:needs-review` · `status:blocked`
 - triage state: `ready-for-agent` — applied by `/triage` to mark an issue ready to be
-  worked; `/ship-merge` is its only exit. The full triage vocabulary is
-  `docs/agents/triage-labels.md`.
+  worked. The full triage vocabulary is `docs/agents/triage-labels.md`.
 
 ## Linking & branch
 
@@ -70,9 +64,7 @@ project's choice.
 
 ## Reports
 
-The words a gate report uses. The contract itself — the questions a report answers and
-why — is the `agent-workflows` plugin's `rules/agent-report.md`; a unit resolves the
-wording from here.
+The words a gate report uses; a unit resolves the wording from here.
 
 - verdict vocabulary: `PASS` · `REVISE` · `HAND BACK`
 - extra verdict (artifact review only): `CUT` — the artifact duplicates another or does

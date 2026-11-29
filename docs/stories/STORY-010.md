@@ -38,4 +38,6 @@ existing suite gains the same traceability the template assumes.
 ## Status
 
 - Created: 2026-06-12
-- Issues: none
+- Issues: #107 (closed)
+- PR: #108 (merged 2026-08-03) — bound all 19 existing cases into 7 docs/tests scenario docs; audit-bind: 19 cases, 0 unbound
+- Status: COMPLETE

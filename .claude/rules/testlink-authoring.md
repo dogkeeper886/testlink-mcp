@@ -8,8 +8,8 @@ paths:
 # testlink-authoring
 
 The three `testlink-*` skills that turn a **source document** into **trustworthy
-TestLink content**. Same producer → review discipline as `dev-workflow` and
-`qa-workflow`: nothing is written without a pass that reads it back.
+TestLink content**. Same producer → review discipline as `qa-workflow`: nothing is
+written without a pass that reads it back.
 
 ## The flow
 

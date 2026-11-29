@@ -18,14 +18,14 @@ So that I can organize test execution around releases or milestones.
 
 | Test Case | Script | Objective |
 |-----------|--------|-----------|
-| TC-S4-001 | `cicd/tests/testcases/s4-test-plan/TC-S4-001.yml` | add_test_case_to_test_plan full lifecycle |
-| TC-S4-002 | `cicd/tests/testcases/s4-test-plan/TC-S4-002.yml` | get_test_cases_for_test_plan verifies structure |
+| TC-S4-001 | `cicd/tests/testcases/s4-test-plan/TC-S4-001.yml` | create_test_plan + add_test_case_to_test_plan |
+| TC-S4-002 | `cicd/tests/testcases/s4-test-plan/TC-S4-002.yml` | get_test_cases_for_test_plan shows the case landed in the plan |
 
 ## Technical Notes
 
-- Affected files: `src/index.ts` (lines 257-320, 600-687)
+- Affected files: `src/index.ts`
 - Tools: `list_test_plans`, `create_test_plan`, `delete_test_plan`, `get_test_cases_for_test_plan`, `add_test_case_to_test_plan`
-- Seed data: plan 172 (CI Test Plan), tm-1 (ID 166), tm-3 (ID 170)
+- Fixtures: created at runtime by the connected flow, with no fixed ids (see `cicd/tests/README.md`)
 
 ## Traceability
 
