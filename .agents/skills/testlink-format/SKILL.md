@@ -4,8 +4,7 @@ description: |
   How to format text for TestLink fields. TestLink stores rich-text fields
   (summary, preconditions, step actions and expected results) as HTML, so field
   bodies must be written with HTML tags and escaped entities — not plain text or
-  \n. Use whenever building or updating a TestLink test case or suite, and as the
-  markup reference for testlink-sync.
+  \n. Use whenever building or updating a TestLink test case or suite.
 ---
 
 # testlink-format
@@ -50,3 +49,13 @@ Each step object: `step_number` (e.g. `"1"`), `actions` (HTML), `expected_result
 - `\n` for line breaks — use `<br>` or separate tags
 - unescaped `<`, `>`, `&`, `"` in body text
 - mixing raw plain text with HTML in the same field
+
+## Writing quirks
+
+- **Test plan `notes` is plain text** — no HTML there, unlike case/suite rich-text fields.
+- **Re-read a created case** (`read_test_case`) and confirm `preconditions` took;
+  if empty, `update_test_case`.
+- **Before overwriting a case with execution history**, ask the user to create a
+  new version in TestLink first.
+- **Read back, don't assume** — a create/update returning an ID is not proof the
+  field landed; verify the content.

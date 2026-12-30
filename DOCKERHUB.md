@@ -24,16 +24,7 @@ docker pull dogkeeper886/testlink-mcp:latest
 The container reads its configuration from two environment variables and talks over stdio,
 so it is launched by your MCP client rather than run as a background service.
 
-**Claude Code**
-
-```bash
-claude mcp add testlink -- docker run --rm -i \
-  -e TESTLINK_URL=http://your-testlink-host/testlink \
-  -e TESTLINK_API_KEY=your_api_key_here \
-  dogkeeper886/testlink-mcp:latest
-```
-
-**Cursor and other MCP clients** — add to your MCP config:
+**Cursor, Antigravity, and other MCP clients** — add to your MCP config:
 
 ```json
 {
@@ -119,9 +110,7 @@ the same case.
 ## Source and support
 
 Everything else lives in the GitHub repository: the full README, instructions for running
-from source, and three reusable Claude skills — `testlink-sync` to turn a spec or a folder
-of markdown into TestLink content, `testlink-review` to read it back and check it, and
-`testlink-format` for TestLink's rich-text markup.
+from source, and one reusable agent skill — `testlink-format` for TestLink's rich-text markup.
 
 - Repository: https://github.com/dogkeeper886/testlink-mcp
 - Issues: https://github.com/dogkeeper886/testlink-mcp/issues

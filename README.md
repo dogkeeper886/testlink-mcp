@@ -1,6 +1,6 @@
 # TestLink MCP Server
 
-**Run your TestLink test management from Claude — in plain English.**
+**Run your TestLink test management from your AI assistant — in plain English.**
 Create suites, write and refine test cases, build test plans, record executions, and
 link requirements, all through natural-language chat with any
 [Model Context Protocol](https://modelcontextprotocol.io) client. No more clicking
@@ -21,7 +21,7 @@ a trip through the web UI. testlink-mcp puts a clean **MCP server** in front of 
 XML-RPC API so an AI assistant can do that work for you:
 
 - **Talk, don't click.** *"Add detailed steps to MFT-12 and mark it high importance."*
-- **Works with any MCP client** — Claude Code, Cursor, Dify, or your own.
+- **Works with any MCP client** — Cursor, Antigravity, Dify, or your own.
 - **30 tools across the whole TestLink model** — cases, suites, plans, builds, executions,
   requirements, projects.
 - **Solid where it counts** — strict input validation, clear XML-RPC error mapping, and
@@ -32,7 +32,7 @@ XML-RPC API so an AI assistant can do that work for you:
 
 ![Request flow — natural language to a TestLink change and back](docs/diagrams/request-flow.png)
 
-You ask in plain language. Your MCP client (Claude) picks the right tool and arguments;
+You ask in plain language. Your MCP client picks the right tool and arguments;
 testlink-mcp validates them and makes the matching XML-RPC call to TestLink; the result
 comes back as a plain-language answer. The server speaks MCP over **stdio** and TestLink
 over **XML-RPC** — you only ever see the conversation.
@@ -41,16 +41,7 @@ over **XML-RPC** — you only ever see the conversation.
 
 The published Docker image is the fastest way in.
 
-**Claude Code**
-
-```bash
-claude mcp add testlink -- docker run --rm -i \
-  -e TESTLINK_URL=http://your-testlink-host/testlink \
-  -e TESTLINK_API_KEY=your_api_key_here \
-  dogkeeper886/testlink-mcp:latest
-```
-
-**Cursor / other MCP clients** — add to your MCP config:
+**Cursor / Antigravity / other MCP clients** — add to your MCP config:
 
 ```json
 {
@@ -100,18 +91,16 @@ name rather than returning a raw XML-RPC fault.
 
 ## Reusable skills
 
-On top of the raw tools, the repo ships three **Claude skills** — packaged workflows your
+On top of the raw tools, the repo ships one **reusable skill** — a packaged reference your
 assistant invokes when you ask:
 
 | Skill | What it does |
 |-------|--------------|
-| **`testlink-sync`** | Turns a source document — a spec, a GitHub issue, a folder of markdown test cases — into TestLink content: requirements, suites, cases, plans, builds. |
-| **`testlink-review`** | Reads the written content back and verifies it met your goal — the right entities exist, fields are correct and well-formed. |
-| **`testlink-format`** | The HTML markup reference for TestLink's rich-text fields, used by the other two. |
+| **`testlink-format`** | The HTML markup reference for TestLink's rich-text fields, plus the write/read-back quirks that trip up case and suite edits. |
 
-**To use them:** copy the skill folders from [`.claude/skills/`](.claude/skills/) into your
-project's `.claude/skills/` (or `~/.claude/skills/` for every project), then just ask —
-*"Sync the test cases in docs/tests/ into TestLink, then review them."*
+**To use it:** copy the skill folder from [`.agents/skills/`](.agents/skills/) into your
+project's `.agents/skills/`, then just ask —
+*"Add these test cases to TestLink with formatted steps."*
 
 ## Configuration
 
@@ -168,7 +157,7 @@ start it again. Point your `.env` at `http://localhost:8091`.
 testlink-mcp/
 ├── src/index.ts          # the MCP server (tools, handlers, XML-RPC client)
 ├── cicd/tests/           # end-to-end test runner + the dual-judge framework
-├── .claude/              # the dw-test-design command, project skills and rules
+├── .agents/skills/     # testlink-format skill
 ├── docs/                 # diagrams, stories, release notes
 ├── Dockerfile            # multi-stage node:20-alpine build
 └── .env.example          # environment template
@@ -176,7 +165,7 @@ testlink-mcp/
 
 ## Contributing
 
-Issues and PRs welcome. The repo follows a gated dev-workflow (see `CLAUDE.md`);
+Issues and PRs welcome. See `AGENTS.md` for coding guidelines;
 the integration suite under `cicd/tests` must stay green.
 
 ## License

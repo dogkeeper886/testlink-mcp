@@ -131,5 +131,4 @@ JUDGE_MODE=dual npm test        # opt in the agent judge (env, not a flag)
    `python3` rather than dumping raw responses (keeps the error scan clean).
 
 **Don't:** hardcode instance IDs; bake IDs/random suffixes into fixture names; or
-re-bootstrap the project/suite per test. The design rules live in the `agent-runner-flow`
-skill.
+re-bootstrap the project/suite per test.
