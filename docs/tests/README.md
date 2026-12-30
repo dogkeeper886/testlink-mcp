@@ -87,7 +87,7 @@ a shell `... \|\| echo`), so the parser still reads the row as three cells.
 Unlike an independent suite, the `cicd/tests/testcases/` YAMLs are **one lifecycle**: fixtures
 are provisioned in `s2` and threaded through `s7`'s teardown via `/tmp/tl-flow/`. A doc describes
 its case's intent; it does **not** license running that case standalone. See
-`.claude/skills/agent-runner-flow/SKILL.md`.
+`cicd/tests/README.md` for the flow mechanics.
 
 ## Traceability
 
